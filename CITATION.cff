@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the research repository and the associated manuscript when a version is published."
+title: "Centralized and Federated Learning for Network Intrusion Detection under Non-IID Client Distributions"
+authors:
+  - family-names: Bolarinwa
+    given-names: Abiodun T.
+type: software
+repository-code: "https://github.com/Bolarinwaab/cic-ids2017-centralized-federated-ids"
