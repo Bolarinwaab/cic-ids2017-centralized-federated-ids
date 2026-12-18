@@ -7,6 +7,14 @@
 **Federated method:** Sample-count-weighted Federated Averaging (FedAvg)  
 **Clients:** Eight simulated, heterogeneous data partitions
 
+## Project website
+
+The public project overview is published with GitHub Pages:
+
+https://bolarinwaab.github.io/cic-ids2017-centralized-federated-ids/
+
+The site summarises the study, headline results, limitations and links to the underlying research materials. The repository remains the authoritative source for the manuscript and experiment records.
+
 ## Overview
 
 This repository documents an empirical study of centralized and simulated federated learning for network intrusion detection under heterogeneous (Non-IID) client data distributions. The work examines validation behaviour across ten FedAvg communication rounds, decision-threshold sensitivity, attack-family detection, and variation across the eight constructed client partitions.
@@ -31,6 +39,7 @@ FedAvg validation loss declined from 0.673873 in round 1 to 0.536453 in round 10
 
 ## Repository contents
 
+- `index.html` — public GitHub Pages project overview.
 - `manuscript/WORKING_DRAFT.md` — current methodology and results draft, not yet submission-ready.
 - `docs/REPRODUCIBILITY.md` — experiment configuration, data handling and known reproducibility requirements.
 - `CITATION.cff` — citation metadata for the repository.
@@ -50,7 +59,7 @@ FedAvg validation loss declined from 0.673873 in round 1 to 0.536453 in round 10
 
 The CIC-IDS2017 dataset is not redistributed in this repository. Obtain it from its authoritative source and follow its terms and citation requirements. Raw traffic records, credentials, private machine paths, and large model files should not be committed.
 
-The full experiment source code, exact split-generation scripts, configurations, trained checkpoints, and result CSVs still need to be added and audited before this repository can be described as fully reproducible. Do not treat this initial repository scaffold as a complete reproduction package.
+The full experiment source code, exact split-generation scripts, configurations, trained checkpoints, and result CSVs still need to be added and audited before this repository can be described as fully reproducible. Do not treat this repository as a complete reproduction package until that work is complete.
 
 ## Planned follow-up work
 
@@ -60,7 +69,8 @@ The full experiment source code, exact split-generation scripts, configurations,
 4. Run controlled Non-IID severity experiments and multiple random seeds.
 5. Validate attack-family counts and the threshold-selection objective against the original experiment outputs.
 6. Select a journal and prepare its required submission files.
+7. Create a versioned software release and archive the final research package for a DOI after reproducibility checks.
 
 ## Manuscript status
 
-The manuscript is a working draft. It must undergo final methodological verification, reference checking, language editing and journal-specific formatting before submission.
+The manuscript is a working draft. It must undergo final methodological verification, reference checking, language editing and journal-specific formatting before submission. No journal acceptance or publication is claimed.
