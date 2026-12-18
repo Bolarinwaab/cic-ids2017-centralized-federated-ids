@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Research project: centralized and federated learning for network intrusion detection under non-IID client distributions using CIC-IDS2017.">
+<meta name="theme-color" content="#10243b"><title>Federated IDS Research | Abiodun T. Bolarinwa</title>
+<style>
+:root{--navy:#10243b;--ink:#172b42;--muted:#5c6c7e;--paper:#f4f7fa;--line:#dbe3eb;--teal:#087e79;--blue:#245a91}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--blue);font-weight:650;text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1050px,92%);margin:auto}header{background:var(--navy);color:#fff;padding:24px 0}.brand{font-weight:750;letter-spacing:.06em}.hero{padding:68px 0 52px;background:linear-gradient(120deg,#e8f0f7,#f4f7fa)}.kicker{color:var(--teal);font-weight:750;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem}h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.1;letter-spacing:-.04em;max-width:900px;margin:16px 0}h2{font-size:1.55rem;margin-top:0}.lead{max-width:820px;color:var(--muted);font-size:1.12rem}.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{padding:10px 16px;border-radius:8px;background:var(--navy);color:white}.btn.alt{background:white;color:var(--navy);border:1px solid var(--line)}section{padding:34px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.card p{color:var(--muted);margin-bottom:0}.notice{border-left:4px solid #d28b25;background:#fff8e9;padding:17px 20px;border-radius:5px}.metrics{width:100%;border-collapse:collapse;background:#fff}.metrics th,.metrics td{border:1px solid var(--line);padding:10px;text-align:left}.metrics th{background:#eaf0f5}.small{color:var(--muted);font-size:.92rem}footer{background:var(--navy);color:#dbe5ef;padding:28px 0;margin-top:35px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">RESEARCH PROJECT · NETWORK SECURITY & TRUSTWORTHY AI</div></div></header>
+<div class="hero"><div class="wrap"><div class="kicker">CIC-IDS2017 · Federated Learning · Non-IID Evaluation</div>
+<h1>Centralized and Federated Learning for Network Intrusion Detection under Non-IID Client Distributions</h1>
+<p class="lead">An empirical study of binary intrusion detection, sample-count-weighted Federated Averaging (FedAvg), threshold sensitivity, attack-family performance and variation across eight simulated clients.</p>
+<div class="buttons"><a class="btn" href="https://github.com/Bolarinwaab/cic-ids2017-centralized-federated-ids">Open research repository ↗</a><a class="btn alt" href="https://github.com/Bolarinwaab/cic-ids2017-centralized-federated-ids/blob/main/manuscript/WORKING_DRAFT.md">Read working manuscript ↗</a></div></div></div>
+<main class="wrap">
+<section><h2>Study overview</h2><div class="grid">
+<div class="card"><strong>Dataset</strong><p>CIC-IDS2017-derived network-flow records. The dataset itself is not redistributed here.</p></div>
+<div class="card"><strong>Model input</strong><p>69 retained numerical features; binary BENIGN versus ATTACK prediction.</p></div>
+<div class="card"><strong>Federated setup</strong><p>Eight simulated heterogeneous clients and ten FedAvg communication rounds.</p></div>
+<div class="card"><strong>Evaluation</strong><p>571,370 held-out test records, threshold analysis and attack-family assessment.</p></div>
+</div></section>
+<section><h2>Headline results</h2><table class="metrics"><thead><tr><th>Model / operating point</th><th>Accuracy</th><th>Precision</th><th>Attack recall</th><th>Specificity</th><th>F1</th></tr></thead><tbody>
+<tr><td>Centralized V3 (default)</td><td>86.07%</td><td>71.92%</td><td>49.44%</td><td>95.19%</td><td>58.60%</td></tr>
+<tr><td>FedAvg (logit threshold 0.0)</td><td>72.86%</td><td>35.78%</td><td>45.49%</td><td>79.68%</td><td>40.06%</td></tr>
+<tr><td>FedAvg (validation-selected +1.0)</td><td>87.15%</td><td>89.96%</td><td>40.02%</td><td>98.89%</td><td>55.40%</td></tr>
+</tbody></table><p class="small">Metrics transcribed from the repository's audited project summary. The +1.0 threshold prioritises precision and specificity but misses many attacks. The centralized and federated pipelines use different implementations and optimisation configurations, so the observed differences cannot be attributed to federation alone.</p></section>
+<section><h2>Interpretation and limitations</h2><div class="notice"><strong>Research status: working manuscript, not yet journal-submission ready.</strong> Results and methods require final source-artifact verification and journal-specific review.</div><ul>
+<li>Eight clients are simulated data partitions, not independent operational organisations.</li>
+<li>Client identity is confounded with attack-family composition.</li>
+<li>A centrally fitted scaler was reused by federated clients; preprocessing is not fully decentralized.</li>
+<li>No secure aggregation or differential privacy was implemented. Federated learning alone is not a formal privacy guarantee.</li>
+<li>Only ten communication rounds were evaluated; full convergence was not established.</li>
+<li>Earlier test-informed unsupervised feature screening must be disclosed, even though a later training-only audit confirmed the excluded features were constant zero in each training partition.</li>
+<li>Exact preprocessing provenance, split-generation scripts, training code, software environment and result artifacts must be fully packaged before claiming complete reproducibility.</li>
+</ul></section>
+<section><h2>Research materials</h2><div class="grid">
+<div class="card"><h3>Working manuscript</h3><p>Methodology, results, discussion and limitations.</p><p><a href="https://github.com/Bolarinwaab/cic-ids2017-centralized-federated-ids/blob/main/manuscript/WORKING_DRAFT.md">Read manuscript ↗</a></p></div>
+<div class="card"><h3>Reproducibility record</h3><p>Dataset description, client construction and experiment configuration.</p><p><a href="https://github.com/Bolarinwaab/cic-ids2017-centralized-federated-ids/blob/main/docs/REPRODUCIBILITY.md">Read record ↗</a></p></div>
+<div class="card"><h3>Citation metadata</h3><p>Repository citation information.</p><p><a href="https://github.com/Bolarinwaab/cic-ids2017-centralized-federated-ids/blob/main/CITATION.cff">View CITATION.cff ↗</a></p></div>
+</div></section>
+<section><h2>Data and code availability</h2><p>The CIC-IDS2017 dataset is not included. Obtain it from its authoritative source and follow its terms and citation requirements. Raw network traffic, private machine paths, credentials and large model checkpoints should not be committed to this public repository. Code and experiment artifacts will be linked here as they are audited and released.</p></section>
+</main>
+<footer><div class="wrap">Abiodun T. Bolarinwa · Independent research project · <a style="color:#9ce6db" href="https://github.com/Bolarinwaab/cic-ids2017-centralized-federated-ids">GitHub repository</a></div></footer>
+</body></html>
